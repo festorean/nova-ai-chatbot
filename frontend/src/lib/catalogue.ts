@@ -9,8 +9,8 @@
  * (next.config.ts), so the running site, including the enquiry form's server
  * action, never needs the file. In development the file itself is read.
  *
- * Path: by default two folders above this Next.js app (the repository layout
- * nova-ai-chatbot/{backend,frontend/frontend}). A deployment that builds the
+ * Path: by default one folder above this Next.js app (the repository layout
+ * nova-ai-chatbot/{backend,frontend}). A deployment that builds the
  * frontend on its own can point NOVA_CATALOGUE_PATH (server-only, not
  * NEXT_PUBLIC_) at a copy of the same file.
  */
@@ -53,7 +53,7 @@ export type CatalogueProperty = {
 
 const CATALOGUE_PATH =
   process.env.NOVA_CATALOGUE_PATH ??
-  path.join(process.cwd(), "..", "..", "backend", "data", "properties.json");
+  path.join(process.cwd(), "..", "backend", "data", "properties.json");
 
 function fail(message: string): never {
   throw new Error(`Property catalogue (${CATALOGUE_PATH}): ${message}`);

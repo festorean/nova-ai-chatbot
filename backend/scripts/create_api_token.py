@@ -3,7 +3,7 @@ Create the private token shared by the website's server and this backend.
 
 Run once, from the backend folder:  python scripts/create_api_token.py
 
-Adds NOVA_API_TOKEN to backend/.env and frontend/frontend/.env.local (both
+Adds NOVA_API_TOKEN to backend/.env and frontend/.env.local (both
 kept out of git). Existing lines are never changed, and the token is never
 printed. Restart both servers afterwards.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parent.parent
 BACKEND_ENV = BACKEND / ".env"
-FRONTEND_ENV = BACKEND.parent / "frontend" / "frontend" / ".env.local"
+FRONTEND_ENV = BACKEND.parent / "frontend" / ".env.local"
 LINE = re.compile(r"^NOVA_API_TOKEN[ \t]*=[ \t]*[\"']?([^\"'\r\n]*)", re.MULTILINE)
 
 
@@ -45,7 +45,7 @@ def set_up(backend_env: Path, frontend_env: Path) -> str:
         append_token(backend_env, token)
     if not theirs:
         append_token(frontend_env, token)
-    return "Token saved in backend/.env and frontend/frontend/.env.local. Restart both servers."
+    return "Token saved in backend/.env and frontend/.env.local. Restart both servers."
 
 
 if __name__ == "__main__":

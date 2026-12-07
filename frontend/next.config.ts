@@ -11,7 +11,7 @@ import type { NextConfig } from "next";
 function catalogueAtBuild(): string {
   const file =
     process.env.NOVA_CATALOGUE_PATH ??
-    path.join(process.cwd(), "..", "..", "backend", "data", "properties.json");
+    path.join(process.cwd(), "..", "backend", "data", "properties.json");
   try {
     return readFileSync(file, "utf8");
   } catch {

@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   NOVA PROPERTIES — design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  /* Brand palette — modern architectural luxury */
+  --color-ink: #202a29; /* primary ink: text, dark surfaces, primary buttons */
+  --color-ink-deep: #161d1c; /* pressed / hover on ink */
+  --color-stone: #eae7df; /* warm stone: quiet surfaces */
+  --color-taupe: #a5a18f; /* muted taupe: decoration, text on ink only */
+  --color-bronze: #b18b63; /* antique bronze: accents, hairlines, text on ink */
+  --color-chalk: #faf9f6; /* chalk white: page background */
+
+  /* Text roles (WCAG AA for small text) */
+  --color-muted: #625f54; /* 6.1:1 on chalk, 5.2:1 on stone */
+  --color-bronze-text: #7f5f3b; /* bronze for small text: 5.5:1 on chalk, 4.7:1 on stone */
+  --color-rule: #d9d5ca; /* hairline separators, decorative only */
+  --color-error: #8a3b2e; /* form errors: 7.3:1 on chalk */
+
+  /* Type scale. Bodoni Moda is wider and has a taller x-height than the
+     old serif, so the editorial sizes are a step smaller. */
+  --text-display: clamp(2.625rem, 0.75rem + 5vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.025em;
+  --text-heading: clamp(2.125rem, 1.25rem + 2.4vw, 3.5rem);
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.02em;
+  --text-lede: clamp(1.1875rem, 1.05rem + 0.4vw, 1.4375rem);
+  --text-lede--line-height: 1.4;
+  --text-title: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.01em;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.2em;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    /* The header stays at the top of the screen: anchors land below it. */
+    scroll-padding-top: 4.5rem;
+    /* The "Ask Nova" button stays at the bottom of the screen: focused
+       fields and buttons scroll clear of it. */
+    scroll-padding-bottom: 5.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
+
+@layer utilities {
+  /* Bodoni Moda's optical size follows the font size by default, which at
+     display sizes gives hairlines thinner than one screen pixel. A fixed,
+     moderate optical size keeps the high contrast but every stroke visible. */
+  .font-display {
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 28;
+  }
+  /* Standard-resolution screens: sturdier hairlines still. */
+  @media (max-resolution: 1.5dppx) {
+    .font-display {
+      font-variation-settings: "opsz" 14;
+    }
+  }
+
+  /* Small uppercase label used for eyebrows, tags and meta. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* A line of display text that reveals from behind a mask.
+     The padding keeps the serif's descenders (y, p, g) from being clipped. */
+  .mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .mask-line > span {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion gating
+   The inline script in layout.tsx adds `.motion` to <html> only when
+   JavaScript runs and the visitor has not asked for reduced motion.
+   Without it, everything renders in its final state.
+   ------------------------------------------------------------------ */
+/* Opacity, not visibility: content waiting to animate in stays in the
+   accessibility tree, so headings and links are always reachable by
+   screen readers. Visually identical to a visibility-based reveal. */
+.motion [data-reveal],
+.motion [data-animate] {
+  opacity: 0;
+  /* Failsafe: if the animation script never runs, show content anyway.
+     The scripts set `animation: none` inline once they take over. */
+  animation: nova-reveal-failsafe 0.01s linear 3s forwards;
+}
+
+@keyframes nova-reveal-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Chat typing indicator (only runs under motion-safe). */
+@keyframes nova-typing {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The mobile menu drawer dims the page behind it, fading in and out. */
+#mobile-menu::backdrop {
+  background-color: rgb(32 42 41 / 0.4);
+  transition:
+    background-color 0.5s var(--ease-editorial),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+#mobile-menu:not([open])::backdrop {
+  background-color: transparent;
+}
+@starting-style {
+  #mobile-menu[open]::backdrop {
+    background-color: transparent;
+  }
+}

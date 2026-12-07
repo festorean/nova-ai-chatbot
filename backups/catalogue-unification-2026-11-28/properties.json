@@ -1,0 +1,104 @@
+
+[
+  {
+    "id": "NOVA-001",
+    "title": "The Meridian Villa",
+    "transaction_type": "sale",
+    "property_type": "villa",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "location": "Demo Waterfront District",
+    "price": 4800000,
+    "currency": "AED",
+    "bedrooms": 4,
+    "bathrooms": 5,
+    "area": 420,
+    "area_unit": "sqm",
+    "features": [
+      "Private swimming pool",
+      "Modern architecture",
+      "Landscaped garden",
+      "Smart home system",
+      "Private parking"
+    ],
+    "description": "A fictional contemporary villa designed for luxury family living, featuring spacious interiors and a private outdoor entertaining area.",
+    "status": "available",
+    "demo_listing": true
+  },
+  {
+    "id": "NOVA-002",
+    "title": "The Solstice Residence",
+    "transaction_type": "sale",
+    "property_type": "apartment",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "location": "Demo Downtown District",
+    "price": 2200000,
+    "currency": "AED",
+    "bedrooms": 2,
+    "bathrooms": 3,
+    "area": 165,
+    "area_unit": "sqm",
+    "features": [
+      "City skyline views",
+      "Private balcony",
+      "Fitness centre",
+      "Swimming pool",
+      "Concierge service"
+    ],
+    "description": "A fictional premium apartment with contemporary interiors and access to lifestyle amenities.",
+    "status": "available",
+    "demo_listing": true
+  },
+  {
+    "id": "NOVA-003",
+    "title": "The Palm Courtyard",
+    "transaction_type": "sale",
+    "property_type": "villa",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "location": "Demo Garden District",
+    "price": 6500000,
+    "currency": "AED",
+    "bedrooms": 5,
+    "bathrooms": 6,
+    "area": 560,
+    "area_unit": "sqm",
+    "features": [
+      "Private swimming pool",
+      "Large landscaped garden",
+      "Outdoor dining area",
+      "Walk-in wardrobe",
+      "Smart home system"
+    ],
+    "description": "A fictional five-bedroom residence featuring generous living spaces and a landscaped outdoor environment.",
+    "status": "available",
+    "demo_listing": true
+  },
+  {
+    "id": "NOVA-004",
+    "title": "The Atelier Residence",
+    "transaction_type": "rent",
+    "property_type": "apartment",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "location": "Demo Marina District",
+    "price": 180000,
+    "currency": "AED",
+    "price_period": "year",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 140,
+    "area_unit": "sqm",
+    "features": [
+      "Waterfront views",
+      "Private balcony",
+      "Gym access",
+      "Swimming pool",
+      "Covered parking"
+    ],
+    "description": "A fictional waterfront apartment available for annual rental.",
+    "status": "available",
+    "demo_listing": true
+  }
+]

@@ -63,14 +63,16 @@ export function HeroMotion({ children }: { children: ReactNode }) {
           );
 
         // A slow drift as the hero leaves the viewport. Transform-only,
-        // scrubbed to scroll position, no pinning.
+        // scrubbed to scroll position, no pinning. Scaling from the centre
+        // adds 7% at each edge, more than the 6% drift, so the photo's top
+        // edge never comes into view.
         gsap.to(q('[data-hero="parallax"]'), {
           yPercent: 6,
-          scale: 1.04,
+          scale: 1.14,
           ease: "none",
           scrollTrigger: {
             trigger: q('[data-hero="frame"]')[0],
-            start: "top top+=10%",
+            start: "top top",
             end: "bottom top",
             scrub: 0.6,
           },

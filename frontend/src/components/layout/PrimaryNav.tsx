@@ -47,7 +47,7 @@ export function PrimaryNav({ items }: { items: NavItem[] }) {
               <a
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
-                className="group relative block py-2 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=location]:text-ink"
+                className="group relative block py-2 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors duration-300 hover:text-ink aria-[current=location]:text-ink group-data-[overlay=true]/header:text-chalk group-data-[overlay=true]/header:hover:text-chalk group-data-[overlay=true]/header:aria-[current=location]:text-chalk group-data-[overlay=true]/header:focus-visible:outline-chalk"
               >
                 {item.label}
                 <span

@@ -28,7 +28,7 @@ class PathTests(BackendTestCase):
         self.assertTrue(property_service.PROPERTIES_FILE.exists())
 
 
-FRONTEND_PUBLIC = BACKEND_DIR.parent / "frontend" / "frontend" / "public"
+FRONTEND_PUBLIC = BACKEND_DIR.parent / "frontend" / "public"
 
 EXPECTED_IDS = [
     "NOVA-005", "NOVA-006", "NOVA-007",  # website homes

@@ -3,7 +3,8 @@ import Link from "next/link";
 type WordmarkProps = {
   /** Visual size: header or footer. */
   size?: "sm" | "lg";
-  tone?: "ink" | "chalk";
+  /** "current" takes the colour of the surrounding text. */
+  tone?: "ink" | "chalk" | "current";
 };
 
 /**
@@ -11,7 +12,7 @@ type WordmarkProps = {
  * rule, and a small spaced sans line, side by side.
  */
 export function Wordmark({ size = "sm", tone = "ink" }: WordmarkProps) {
-  const color = tone === "ink" ? "text-ink" : "text-chalk";
+  const color = tone === "ink" ? "text-ink" : tone === "chalk" ? "text-chalk" : "";
   const large = size === "lg";
 
   return (

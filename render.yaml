@@ -1,0 +1,25 @@
+# Render Blueprint for the Nova backend (FastAPI).
+# Render: New > Blueprint > pick this repository. Values marked sync: false
+# are asked for once in the Render dashboard and never stored in git.
+services:
+  - type: web
+    name: nova-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: NOVA_API_TOKEN
+        sync: false
+      # Upload the service-account JSON as a Secret File with this exact name.
+      # Render puts secret files in /etc/secrets/.
+      - key: GOOGLE_SERVICE_ACCOUNT_FILE
+        value: /etc/secrets/google-service-account.json

@@ -109,7 +109,7 @@ class EventTests(BackendTestCase):
         self.assertEqual(self.rows()[1][5], "Wording version not stated")
 
     def test_site_and_backend_agree_on_the_consent_version(self):
-        path = Path(__file__).resolve().parents[2] / "frontend" / "frontend" / "src" / "lib" / "leads.ts"
+        path = Path(__file__).resolve().parents[2] / "frontend" / "src" / "lib" / "leads.ts"
         version = re.search(r'CONSENT_VERSION = "([^"]+)"', path.read_text(encoding="utf-8")).group(1)
         self.assertIn(version, leads.CONSENT_VERSIONS)
 

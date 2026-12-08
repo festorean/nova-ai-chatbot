@@ -50,12 +50,12 @@ export function MobileMenu({ items, enquiryHref, enquiryLabel }: MobileMenuProps
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="-mr-3 inline-flex size-11 items-center justify-center lg:hidden"
+        className="-mr-3 inline-flex size-11 items-center justify-center lg:hidden group-data-[overlay=true]/header:focus-visible:outline-chalk"
       >
         <span className="sr-only">Open menu</span>
         <span aria-hidden="true" className="flex w-6 flex-col items-end gap-[7px]">
-          <span className="h-px w-full bg-ink" />
-          <span className="h-px w-4 bg-ink" />
+          <span className="h-px w-full bg-ink transition-colors duration-300 group-data-[overlay=true]/header:bg-chalk" />
+          <span className="h-px w-4 bg-ink transition-colors duration-300 group-data-[overlay=true]/header:bg-chalk" />
         </span>
       </button>
 
